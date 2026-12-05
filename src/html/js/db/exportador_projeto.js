@@ -93,7 +93,8 @@ export async function exportarProjeto(projetoId) {
 /**
  * Lê um arquivo do PlantaTerra e o importa: backup completo, projeto avulso
  * de versões antigas do app (sem campo "formato") ou só fichas de biblioteca.
- * Nunca sobrescreve nada: projetos entram como novos (com novos UUIDs) e as
+ * Nunca sobrescreve nada: um projeto que não está no aparelho volta com os
+ * mesmos UUIDs; um que já está entra como cópia, com UUIDs novos. As
  * espécies do backup entram na biblioteca só se ainda não estão lá.
  *
  * @returns {Promise<{ projetos: object[], biblioteca: {adicionadas, jaExistentes, invalidas} | null }>}
@@ -158,8 +159,11 @@ export async function importarArquivo(arquivoOuTexto) {
 }
 
 async function importarEntradaDeProjeto(entrada, idPorChave, nomesEmUso) {
+    // Restaurar mantém a identidade (quem recebe o backup reconhece o mesmo projeto); só a cópia ganha IDs novos.
+    const copia = Boolean(await plantaTerraDB.obterProjeto(entrada.projeto.id));
     const mapaIds = new Map();
     const novoId = idAntigo => {
+        if (!copia && idAntigo) return idAntigo;
         if (!mapaIds.has(idAntigo)) {
             mapaIds.set(idAntigo, plantaTerraDB.gerarId());
         }

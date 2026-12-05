@@ -606,40 +606,12 @@ andar-gps .andar-rumo-status {
     font-size: 0.85rem;
 }
 
-matriz-saf {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    min-height: 0;
-}
-
 andar-gps {
     display: block;
 }
 
 andar-gps[hidden] {
     display: none;
-}
-
-.matriz-saf-wrapper {
-    flex: 1 1 auto;
-    min-height: 0;
-}
-
-.modo-andar {
-    --tam-celula: 44px;
-}
-
-.quadrado-metro-perto {
-    border-color: #3182ce;
-    box-shadow: 0 0 0 2px #bee3f8;
-}
-
-.quadrado-metro-gps {
-    border-color: #b7791f;
-    background: #f6e05e;
-    color: #1a202c;
-    box-shadow: 0 0 0 3px #ecc94b;
 }
 
 .painel-inferior {
@@ -894,104 +866,6 @@ button.estacao-dados:disabled {
     margin: 0 0 6px 0;
 }
 
-.matriz-saf-wrapper {
-    overflow: auto;
-    max-width: 100%;
-    padding-bottom: 8px;
-}
-
-.matriz-saf {
-    display: grid;
-    gap: 4px;
-    /* A grade precisa ter a largura de TODAS as colunas, não só a da tela: o nome da fileira
-       (position: sticky) só fica fixo dentro do bloco da grade, e numa grade mais estreita que
-       o conteúdo ele saía junto com o bloco ao rolar para a direita ("sumia"). */
-    width: max-content;
-    min-width: 100%;
-}
-
-/*
- * Cabeçalho de metros (topo) e nome da fileira (esquerda) ficam fixos ao rolar
- * (position: sticky dentro do contêiner que rola). Fundo opaco e z-index em
- * camadas — sem isso, as células passavam por cima/por baixo e o rótulo
- * "sumia" em alguns celulares. O canto fica acima dos dois.
- */
-.matriz-saf-rotulo,
-.matriz-saf-cabecalho,
-.matriz-saf-canto {
-    position: -webkit-sticky;
-    position: sticky;
-    background: var(--cor-fundo-pagina);
-    color: var(--cor-texto-suave);
-    font-size: 0.8rem;
-    white-space: nowrap;
-}
-
-.matriz-saf-rotulo {
-    display: flex;
-    align-items: center;
-    left: 0;
-    z-index: 2;
-    padding-right: 6px;
-}
-
-.matriz-saf-cabecalho,
-.matriz-saf-canto {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    top: 0;
-    z-index: 3;
-    border-bottom: 1px solid var(--cor-borda);
-}
-
-.matriz-saf-canto {
-    left: 0;
-    z-index: 4;
-    justify-content: flex-start;
-}
-
-.matriz-saf-ativo {
-    color: var(--cor-texto);
-    font-weight: 700;
-}
-
-.matriz-saf-cabecalho.matriz-saf-ativo {
-    border-bottom: 3px solid #b7791f;
-}
-
-/* Contorno com box-shadow, não outline: o outline é pintado por cima de tudo (inclusive do cabeçalho
-   e dos nomes das fileiras, que são sticky) e vazava para cima deles ao rolar a matriz. */
-.quadrado-metro-selecionado {
-    box-shadow: 0 0 0 3px #b7791f;
-}
-
-.quadrado-metro {
-    width: var(--tam-celula, 36px);
-    height: var(--tam-celula, 36px);
-    border: 2px solid var(--cor-borda);
-    border-radius: 8px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font: inherit;
-    color: var(--cor-texto);
-}
-
-.quadrado-metro-plantado {
-    border-color: var(--cor-primaria);
-    background: #e6f4ea;
-}
-
-.quadrado-metro-contagem {
-    font-weight: 700;
-    color: var(--cor-primaria-escura);
-    font-size: 0.8rem;
-}
-
-
 .item-historico-perimetro {
     display: flex;
     flex-direction: column;
@@ -1207,13 +1081,6 @@ dialog select {
         color: #edf2f7;
         border-color: #4a5568;
     }
-    .quadrado-metro {
-        background: #2d3748;
-        color: #edf2f7;
-    }
-    .quadrado-metro-plantado {
-        background: #22543d;
-    }
 }
 
 /* Biblioteca de plantas (docs/especificacao.md secao 15.1) */
@@ -1343,44 +1210,6 @@ dialog select {
 
 a.botao-secundario {
     text-decoration: none;
-}
-
-/* Mapa (OpenLayers). Controles com alvo de toque de ~44px, como o resto do app. */
-mapa-projeto {
-    position: relative;
-}
-
-.ol-control button {
-    width: 44px;
-    height: 44px;
-    margin: 2px;
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.ol-rotate {
-    top: 0.5em;
-    right: 0.5em;
-}
-
-/* "Frente para cima" ligado: o mapa gira sozinho, a bússola de voltar ao norte só atrapalharia. */
-mapa-projeto.rotacao-automatica .ol-rotate {
-    display: none;
-}
-
-.ol-attribution {
-    font-size: 0.7rem;
-}
-
-.tooltip-mapa {
-    background: rgba(26, 32, 44, 0.9);
-    color: #fff;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    white-space: nowrap;
-    pointer-events: none;
 }
 
 /* QR code do endereço do app */
@@ -1540,7 +1369,6 @@ dialog.dialogo-planta-metro[open] {
     border-top: 1px solid var(--cor-borda);
 }
 
-
 /*
  * Tela larga (desktop): tocar num metro NÃO esconde a matriz — a navegação de metros fica à esquerda e o detalhe do
  * metro (plantas, formulário) ao lado, à direita; o mapa continua em cima, com a largura toda. Tocar em outro metro
@@ -1597,7 +1425,6 @@ dialog.dialogo-planta-metro[open] {
         grid-row: 4;
     }
 }
-
 
 /* Migalhas do cabeçalho do projeto: "Projeto / Agrofloresta / SAF / Linha X · metro N" */
 .cabecalho-linha {
@@ -2582,7 +2409,6 @@ ficha-taxon[hidden] {
     }
 }
 
-
 .opcao-fotos-backup {
     display: flex;
     flex-direction: column;
@@ -2599,7 +2425,6 @@ ficha-taxon[hidden] {
     min-height: 44px;
     font: inherit;
 }
-
 
 /*
  * Botões de ação das janelas e formulários (Cancelar, Fechar, Voltar, Pausar…): antes só os "primários" tinham estilo e os

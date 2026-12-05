@@ -1,0 +1,137 @@
+/* Estilo de <matriz-saf>, próprio do componente: vale na página do app e dentro de um shadow root.
+   Usa as variáveis --cor-* (definidas pelo hospedeiro) e --tam-celula. */
+
+matriz-saf {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.matriz-saf-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.modo-andar {
+    --tam-celula: 44px;
+}
+
+.quadrado-metro-perto {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px #bee3f8;
+}
+
+.quadrado-metro-gps {
+    border-color: #b7791f;
+    background: #f6e05e;
+    color: #1a202c;
+    box-shadow: 0 0 0 3px #ecc94b;
+}
+
+.matriz-saf-wrapper {
+    overflow: auto;
+    max-width: 100%;
+    padding-bottom: 8px;
+}
+
+.matriz-saf {
+    display: grid;
+    gap: 4px;
+    /* A grade precisa ter a largura de TODAS as colunas, não só a da tela: o nome da fileira
+       (position: sticky) só fica fixo dentro do bloco da grade, e numa grade mais estreita que
+       o conteúdo ele saía junto com o bloco ao rolar para a direita ("sumia"). */
+    width: max-content;
+    min-width: 100%;
+}
+
+/*
+ * Cabeçalho de metros (topo) e nome da fileira (esquerda) ficam fixos ao rolar
+ * (position: sticky dentro do contêiner que rola). Fundo opaco e z-index em
+ * camadas — sem isso, as células passavam por cima/por baixo e o rótulo
+ * "sumia" em alguns celulares. O canto fica acima dos dois.
+ */
+.matriz-saf-rotulo,
+.matriz-saf-cabecalho,
+.matriz-saf-canto {
+    position: -webkit-sticky;
+    position: sticky;
+    background: var(--cor-fundo-pagina);
+    color: var(--cor-texto-suave);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.matriz-saf-rotulo {
+    display: flex;
+    align-items: center;
+    left: 0;
+    z-index: 2;
+    padding-right: 6px;
+}
+
+.matriz-saf-cabecalho,
+.matriz-saf-canto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    z-index: 3;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.matriz-saf-canto {
+    left: 0;
+    z-index: 4;
+    justify-content: flex-start;
+}
+
+.matriz-saf-ativo {
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.matriz-saf-cabecalho.matriz-saf-ativo {
+    border-bottom: 3px solid #b7791f;
+}
+
+/* Contorno com box-shadow, não outline: o outline é pintado por cima de tudo (inclusive do cabeçalho
+   e dos nomes das fileiras, que são sticky) e vazava para cima deles ao rolar a matriz. */
+.quadrado-metro-selecionado {
+    box-shadow: 0 0 0 3px #b7791f;
+}
+
+.quadrado-metro {
+    width: var(--tam-celula, 36px);
+    height: var(--tam-celula, 36px);
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font: inherit;
+    color: var(--cor-texto);
+}
+
+.quadrado-metro-plantado {
+    border-color: var(--cor-primaria);
+    background: #e6f4ea;
+}
+
+.quadrado-metro-contagem {
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+    font-size: 0.8rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .quadrado-metro {
+        background: #2d3748;
+        color: #edf2f7;
+    }
+    .quadrado-metro-plantado {
+        background: #22543d;
+    }
+}

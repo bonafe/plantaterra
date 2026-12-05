@@ -109,6 +109,10 @@ export class MapaProjeto extends HTMLElement {
             })
         });
 
+        // "sem-fundo": o hospedeiro não quer buscar blocos fora (o pedido revela a região olhada).
+        this._fundo = fundo;
+        fundo.setVisible(!this.hasAttribute("sem-fundo"));
+
         this.visao = new ol.View({
             center: paraMapa(-23.0, -47.2),
             zoom: 15,
@@ -134,7 +138,9 @@ export class MapaProjeto extends HTMLElement {
         this._montarTooltip();
 
         this._centralizadoAutomaticamente = false;
-        this.centralizarNaPosicaoAtual();
+        // Quem hospeda o mapa fora do campo (ex: uma tela que só consulta) põe "sem-posicao-atual":
+        // o componente não pede a localização do aparelho.
+        if (!this.hasAttribute("sem-posicao-atual")) this.centralizarNaPosicaoAtual();
     }
 
     _criarCamada() {
@@ -222,6 +228,11 @@ export class MapaProjeto extends HTMLElement {
         const coordenadas = this._coordenadas(pontos);
         coordenadas.push(coordenadas[0]);
         return coordenadas;
+    }
+
+    /** Liga ou desliga o mapa de fundo (blocos do OpenStreetMap). */
+    mostrarFundo(mostrar) {
+        this._fundo?.setVisible(mostrar);
     }
 
     centralizarNaPosicaoAtual() {
