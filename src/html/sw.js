@@ -1,6 +1,6 @@
 // Mantenha sincronizado com VERSAO_APP em js/versao.js (rodapé do app) —
 // bump os dois juntos a cada release, ver docs/especificacao.md secao 10.
-const VERSAO_APP = "93";
+const VERSAO_APP = "94";
 const VERSAO_CACHE = `plantaterra-v${VERSAO_APP}`;
 const CACHE_TILES = "plantaterra-tiles-v1";
 
@@ -81,6 +81,7 @@ const ARQUIVOS_DO_APP = [
     "./icons/icone-512.png",
     "./vendor/openlayers/ol.css",
     "./vendor/openlayers/ol.js",
+    "./vendor/entrada-cliente/entrada_cliente.js",
     "./vendor/ultima/component_base.js",
     "./vendor/ultima/controller_base.js",
     "./vendor/ultima/reactive_component.js",
