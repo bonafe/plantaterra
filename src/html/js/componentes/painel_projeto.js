@@ -1,5 +1,6 @@
 import { plantaTerraDB } from "../db/plantaterra_db.js";
 import { exportarProjeto, importarArquivo } from "../db/exportador_projeto.js";
+import { abrirDialogoServidor } from "./dialogo_servidor.js";
 import { exportarGeoJSON, exportarKML, exportarKMZ, exportarKMLTrilha } from "../db/exportador_geoespacial.js";
 import { CaptadorTrilha } from "../gps/captador_trilha.js";
 import {
@@ -74,6 +75,10 @@ export class PainelProjeto extends HTMLElement {
                         </button>
                         <button type="button" data-acao="exportar-kmz">
                             <strong>KMZ completo</strong><span>.kmz — Google Earth</span>
+                        </button>
+                        <p class="menu-projeto-titulo">Enviar</p>
+                        <button type="button" data-acao="enviar-servidor">
+                            <strong>Para um servidor</strong><span>opcional — só este projeto, depois de você conferir</span>
                         </button>
                         <p class="menu-projeto-titulo">Importar</p>
                         <button type="button" data-acao="importar-backup">
@@ -360,6 +365,10 @@ export class PainelProjeto extends HTMLElement {
 
         const acoes = {
             "exportar-backup": () => exportarProjeto(this.projetoId),
+            "enviar-servidor": async () => {
+                const projeto = await plantaTerraDB.obterProjeto(this.projetoId);
+                if (projeto) abrirDialogoServidor({ projetoId: projeto.id, nomeProjeto: projeto.nome });
+            },
             "exportar-geojson": () => exportarGeoJSON(this.projetoId),
             "exportar-kml": () => exportarKML(this.projetoId),
             "exportar-kmz": () => exportarKMZ(this.projetoId),

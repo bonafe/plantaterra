@@ -8,6 +8,8 @@ import { urlFeedbackWhatsApp } from "./feedback_whatsapp.js";
 import { plantaTerraDB } from "./db/plantaterra_db.js";
 import { DBBase } from "./db/db_base.js";
 import { garantirArmazenamentoPersistente } from "./armazenamento.js";
+import { concluirEntradaSeVoltou } from "./integracao/servidor.js";
+import { abrirDialogoServidor } from "./componentes/dialogo_servidor.js";
 
 const app = document.querySelector("#app");
 
@@ -124,7 +126,17 @@ function renderizarRota() {
 }
 
 window.addEventListener("hashchange", renderizarRota);
-window.addEventListener("load", renderizarRota);
+// Se a pessoa acabou de voltar do servidor opcional (envio de projeto), conclui a entrada ANTES de desenhar a
+// rota, para o endereço já estar limpo e no mesmo projeto. Sem entrada em andamento não faz nada nem pede rede.
+window.addEventListener("load", async () => {
+    const retorno = await concluirEntradaSeVoltou();
+    renderizarRota();
+    if (!retorno.voltou) return;
+    const noProjeto = location.hash.match(/^#\/projeto\/(.+)$/);
+    const projeto = noProjeto && await plantaTerraDB.obterProjeto(noProjeto[1]);
+    if (projeto) abrirDialogoServidor({ projetoId: projeto.id, nomeProjeto: projeto.nome, aviso: retorno.erro ?? "" });
+    else if (retorno.erro) mostrarErroNaTela(new Error(retorno.erro));
+});
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
